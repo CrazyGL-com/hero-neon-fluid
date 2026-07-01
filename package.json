@@ -1,0 +1,66 @@
+{
+	"name": "@crazygl/hero-neon-fluid",
+	"version": "0.1.1",
+	"description": "Neon Fluid — GPU Eulerian fluid simulation (Stam 1999). Advected dye + velocity ping-pong textures with a Jacobi pressure solve give true divergence-free flow. Drag to inject momentum and colour; additive bloom on the… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/neon-fluid",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-neon-fluid.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"fluid",
+		"smoke",
+		"stable-fluids",
+		"stam-1999",
+		"neon",
+		"bloom",
+		"interactive",
+		"premium",
+		"neon-fluid",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"frontend",
+		"component",
+		"canvas",
+		"three"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-neon-fluid/issues"
+	}
+}

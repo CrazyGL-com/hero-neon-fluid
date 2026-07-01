@@ -1,0 +1,253 @@
+{
+	"name": "Neon Fluid",
+	"slug": "neon-fluid",
+	"version": 2,
+	"description": "GPU Eulerian fluid simulation (Stam 1999). Advected dye + velocity ping-pong textures with a Jacobi pressure solve give true divergence-free flow. Drag to inject momentum and colour; additive bloom on the dye field paints glowing smoke through the void.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"fluid",
+		"smoke",
+		"stable-fluids",
+		"stam-1999",
+		"neon",
+		"bloom",
+		"interactive",
+		"premium"
+	],
+	"category": "Premium",
+	"featured": true,
+	"poster": "/images/heroes/neon-fluid.png",
+	"install": {
+		"package": "@crazygl/hero-neon-fluid"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1100,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"interactive": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Flow.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "A real Stable-Fluids simulation: drag through the void and your motion smears colour into the divergence-free flow.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Stable Fluids</h2><p>Stam 1999, on the GPU \u2014 advect, splat, project, repeat.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Pointer-driven</h2><p>Drag to inject momentum + dye. Your strokes smear, swirl, and dissipate.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Flow.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Style",
+				"fields": [
+					{
+						"id": "backgroundColor",
+						"label": "Background",
+						"type": "color",
+						"default": "#04030a"
+					},
+					{
+						"id": "colorA",
+						"label": "Colour A",
+						"type": "color",
+						"default": "#ff2d8a",
+						"description": "First palette stop \u2014 used on slow drags / low-hue splats."
+					},
+					{
+						"id": "colorB",
+						"label": "Colour B",
+						"type": "color",
+						"default": "#5cf2ff",
+						"description": "Second palette stop \u2014 mid-hue."
+					},
+					{
+						"id": "colorC",
+						"label": "Colour C",
+						"type": "color",
+						"default": "#a26cff",
+						"description": "Third palette stop \u2014 used on fast strokes / high-hue splats."
+					},
+					{
+						"id": "glow",
+						"label": "Glow",
+						"type": "slider",
+						"default": 1,
+						"min": 0,
+						"max": 2.5,
+						"step": 0.05,
+						"description": "Bloom strength on the dye field."
+					},
+					{
+						"id": "exposure",
+						"label": "Exposure",
+						"type": "slider",
+						"default": 1.6,
+						"min": 0.4,
+						"max": 3,
+						"step": 0.05,
+						"description": "Tonemap exposure. Below 1 reads moody; above 2 looks blown-out."
+					}
+				]
+			},
+			{
+				"label": "Simulation",
+				"fields": [
+					{
+						"id": "flowSpeed",
+						"label": "Flow speed",
+						"type": "slider",
+						"default": 1,
+						"min": 0.2,
+						"max": 2.5,
+						"step": 0.05,
+						"description": "Time-scale on the advection step."
+					},
+					{
+						"id": "dyeDissipation",
+						"label": "Dye persistence",
+						"type": "slider",
+						"default": 0.985,
+						"min": 0.9,
+						"max": 0.999,
+						"step": 0.001,
+						"description": "Per-frame dye retention. 0.999 \u2248 trails forever; 0.95 \u2248 quick dissipation."
+					},
+					{
+						"id": "velocityDissipation",
+						"label": "Velocity persistence",
+						"type": "slider",
+						"default": 0.992,
+						"min": 0.9,
+						"max": 0.999,
+						"step": 0.001,
+						"description": "Per-frame velocity retention. Higher = momentum hangs around."
+					},
+					{
+						"id": "ambientStir",
+						"label": "Ambient stir",
+						"type": "slider",
+						"default": 1,
+						"min": 0,
+						"max": 2.5,
+						"step": 0.05,
+						"description": "Strength of the background wanderers that keep the flow alive when nobody is dragging."
+					}
+				]
+			},
+			{
+				"label": "Pointer",
+				"fields": [
+					{
+						"id": "splatForce",
+						"label": "Drag force",
+						"type": "slider",
+						"default": 1,
+						"min": 0.1,
+						"max": 3,
+						"step": 0.05,
+						"description": "How much momentum a pointer drag injects."
+					},
+					{
+						"id": "splatRadius",
+						"label": "Splat radius",
+						"type": "slider",
+						"default": 0.12,
+						"min": 0.02,
+						"max": 0.4,
+						"step": 0.005,
+						"description": "Radius of each splat in sim-uv. Smaller = sharper strokes."
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "headingFontFamily",
+						"label": "Heading Font",
+						"type": "font",
+						"default": "Inherit",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					}
+				]
+			}
+		]
+	}
+}
